@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For You ❤️</title>
+
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .container {
+      text-align: center;
+      width: 100%;
+      max-width: 420px;
+      padding: 20px;
+      box-sizing: border-box;
+      color: white;
+    }
+
+    .screen {
+      display: none;
+      animation: fadeIn 0.8s ease forwards;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    h1 {
+      font-size: 2.3em;
+      margin: 15px 0;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+    }
+
+    p {
+      font-size: 1.1em;
+      margin: 10px 0;
+      line-height: 1.5;
+    }
+
+    button {
+      font-size: 1.2em;
+      padding: 14px 26px;
+      margin: 15px auto;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      width: 75%;
+      max-width: 260px;
+      background: #ff4d6d;
+      color: white;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    }
+
+    button:active {
+      transform: scale(0.96);
+    }
+
+    .envelope {
+      font-size: 5em;
+      animation: bounce 2s infinite;
+    }
+
+    .question-sticker {
+      font-size: 4em;
+      animation: bounce 2s infinite;
+      margin: 10px 0;
+    }
+
+    .no-container {
+      position: relative;
+      display: inline-block;
+    }
+
+    #no {
+      background: #555;
+    }
+
+    .no-note {
+      font-size: 0.9em;
+      margin-top: 4px;
+      opacity: 0.9;
+    }
+
+    .love-note {
+      font-size: 2em;
+      margin-top: 6px;
+    }
+
+    .panda {
+      font-size: 3.2em;
+      animation: bounce 2s infinite;
+    }
+
+    .floating {
+      position: absolute;
+      font-size: 2em;
+      animation: floatUp 4s linear forwards;
+    }
+
+    @keyframes floatUp {
+      0% { opacity: 1; transform: translateY(0); }
+      100% { opacity: 0; transform: translateY(-300px); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- SCREEN 1 -->
+  <div class="screen active" id="screen1">
+    <div class="envelope">💌</div>
+    <h1>A letter for you</h1>
+    <button onclick="goToScreen(2)">Open Letter 💖</button>
+  </div>
+
+  <!-- SCREEN 2 -->
+  <div class="screen" id="screen2">
+    <h1>My Dear Don 😁</h1>
+    <p>
+      Writing this to let you know,<br>
+      Yes! I am afraid of you,<br>
+      Yes! I love to annoy you, a lot 😄<br><br>
+      Yes! I am a thoda not so romantic guy,<br>
+      Yes! I am very confused guy (mr. confused guy)<br><br>
+      No! I am not confused for You ❤️<br>
+      for the smiles, the support,<br><br>
+      Yes! I want to ask you one thing >>
+    </p>
+    <button onclick="goToScreen(3)">Continue ❤️</button>
+  </div>
+
+  <!-- SCREEN 3 -->
+  <div class="screen" id="screen3">
+    <h1>Dhanu will you be my Valentine? ❤️</h1>
+    <div class="question-sticker">🥺💖</div>
+    <p>(Vichar karun uttar de, pn No nahi mhanu shakt tu 😄)</p>
+
+    <button id="yes">Yes 💕</button>
+
+    <div class="no-container" id="noBox">
+      <button id="no">No 😢</button>
+      <div class="no-note">😜😜😜</div>
+    </div>
+
+    <div id="response"></div>
+  </div>
+
+</div>
+
+<script>
+  function goToScreen(n) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(`screen${n}`).classList.add('active');
+  }
+
+  const yesBtn = document.getElementById("yes");
+  const noBox = document.getElementById("noBox");
+  const response = document.getElementById("response");
+
+  yesBtn.addEventListener("click", () => {
+    response.innerHTML = `
+      <div>Yayyyy!! 💕</div>
+      <div class="love-note">love you my ❤️</div>
+      <div class="panda">🐼💗🐼</div>
+    `;
+
+    const stickers = ["💖", "😍", "🥰", "❤️", "😘"];
+    for (let i = 0; i < 20; i++) {
+      const item = document.createElement("div");
+      item.classList.add("floating");
+      item.textContent = stickers[Math.floor(Math.random() * stickers.length)];
+      item.style.left = Math.random() * window.innerWidth + "px";
+      item.style.bottom = "0px";
+      document.body.appendChild(item);
+      setTimeout(() => item.remove(), 4000);
+    }
+  });
+
+  function moveNo() {
+    const x = Math.random() * (window.innerWidth - 140);
+    const y = Math.random() * (window.innerHeight - 140);
+    noBox.style.position = "absolute";
+    noBox.style.left = x + "px";
+    noBox.style.top = y + "px";
+  }
+
+  noBox.addEventListener("touchstart", moveNo);
+  noBox.addEventListener("mouseover", moveNo);
+</script>
+
+</body>
+</html>
